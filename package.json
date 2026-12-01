@@ -1,0 +1,11 @@
+{
+  "name": "odjazd-data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "node scripts/publish.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  }
+}
