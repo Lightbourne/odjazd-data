@@ -24,8 +24,11 @@ for (const city of CITIES) {
   execFileSync('node', [join(ROOT, 'scripts', 'build-city.mjs'), city], { stdio: 'inherit', env: { ...process.env, OUT_DIR: tmp } });
   const tt = readFileSync(join(tmp, `${city}.json`));
   const shapes = readFileSync(join(tmp, `${city}-shapes.json`));
-  const id = createHash('sha1').update(tt).update(shapes).digest('hex').slice(0, 10);
-  const { feedStart, feedEnd, v } = JSON.parse(tt.toString('utf8'));
+  const parsed = JSON.parse(tt.toString('utf8'));
+  const { feedStart, feedEnd, v } = parsed;
+  // the fingerprint ignores the build time, so an unchanged timetable keeps its id
+  const { built: _built, ...content } = parsed;
+  const id = createHash('sha1').update(JSON.stringify(content)).update(shapes).digest('hex').slice(0, 10);
 
   const dir = join(ROOT, city);
   const manifestPath = join(dir, 'manifest.json');
