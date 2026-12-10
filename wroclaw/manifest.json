@@ -1,14 +1,15 @@
 {
   "v": 1,
   "city": "wroclaw",
-  "id": "4ad29a26a6",
+  "id": "d3483cb6db",
   "format": 1,
-  "feedStart": "20261212",
-  "feedEnd": "20261213",
-  "built": "2026-12-09T16:55:56.601Z",
-  "timetable": "4ad29a26a6/timetable.json",
-  "shapes": "4ad29a26a6/shapes.json",
+  "feedStart": "20261214",
+  "feedEnd": "20261220",
+  "built": "2026-12-10T18:26:49.316Z",
+  "timetable": "d3483cb6db/timetable.json",
+  "shapes": "d3483cb6db/shapes.json",
   "history": [
+    "d3483cb6db",
     "4ad29a26a6",
     "aee5283ad1"
   ]
